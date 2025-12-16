@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Someone Else's Problem
+
+A Next.js dashboard application for visualizing sepsis audit data from Excel spreadsheets.
+
+## Features
+
+- **Client-side Excel Processing**: Upload Excel files that are processed entirely in your browser - no data is sent to or stored on any server
+- **Monthly Metrics View**: View detailed metrics for individual months including:
+  - Triage time compliance (within 15 minutes)
+  - Sepsis trigger rates
+  - Think Sepsis completion rates
+  - Sepsis tool completion rates
+  - Screening received rates
+  - Sepsis 6 completion rates
+- **Month-to-Month Comparison**: Interactive charts comparing metrics across multiple months
+- **Patient Records Table**: Detailed view of all patient records with color-coded status indicators
+- **Professional Report Export**: Generate and download comprehensive PDF reports
+- **Responsive Design**: Works on desktop and mobile devices
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ installed on your machine
+
+### Installation
+
+1. Navigate to the project directory:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd sepsis-dashboard
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-## Learn More
+### Building for Production
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The static site will be exported to the `out` directory.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+This application is configured for deployment to GitHub Pages. See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed instructions.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Quick deploy steps:
+1. Create a GitHub repository named `someoneelsesproblem`
+2. Enable GitHub Pages with source set to "GitHub Actions"
+3. Push your code to the main branch
+4. GitHub Actions will automatically build and deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Your site will be available at: `https://YOUR_USERNAME.github.io/someoneelsesproblem/`
+
+## How to Use
+
+1. **Upload Excel File**: Click the upload area or drag and drop your sepsis audit Excel file (.xlsx or .xls)
+2. **View Monthly Data**: Use the month selector to view individual month metrics and patient records
+3. **Compare Months**: Switch to "Comparison View" to see charts comparing all months
+4. **Export Report**: Click "Export Report" to generate a professional PDF report
+5. **Upload New File**: Click "Upload New File" to analyze a different spreadsheet
+
+## Expected Excel Format
+
+The application expects Excel files with:
+- Multiple sheets, one per month (e.g., "Jan", "FEB 2024", "MAR", etc.)
+- Each sheet containing patient records with columns for:
+  - Hospital Number
+  - Age
+  - Triage time (within 15 minutes)
+  - Think Sepsis completion
+  - Sepsis trigger status
+  - Sepsis tool completion
+  - Screening status
+  - Sepsis 6 completion
+  - Additional comments
+
+## Privacy & Security
+
+All Excel file processing happens entirely in your browser using client-side JavaScript. No data is uploaded to any server or stored anywhere except temporarily in your browser's memory while viewing the dashboard.
+
+## Tech Stack
+
+- **Next.js 14** - React framework with App Router
+- **TypeScript** - Type-safe JavaScript
+- **Tailwind CSS** - Utility-first CSS framework
+- **xlsx** - Excel file parsing library
+- **Recharts** - Charting library for data visualization
+- **jsPDF** - PDF generation for reports
+
+## License
+
+MIT

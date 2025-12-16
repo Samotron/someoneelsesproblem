@@ -6,12 +6,6 @@ A Next.js dashboard application for visualizing sepsis audit data from Excel spr
 
 - **Client-side Excel Processing**: Upload Excel files that are processed entirely in your browser - no data is sent to or stored on any server
 - **Monthly Metrics View**: View detailed metrics for individual months including:
-  - Triage time compliance (within 15 minutes)
-  - Sepsis trigger rates
-  - Think Sepsis completion rates
-  - Sepsis tool completion rates
-  - Screening received rates
-  - Sepsis 6 completion rates
 - **Month-to-Month Comparison**: Interactive charts comparing metrics across multiple months
 - **Patient Records Table**: Detailed view of all patient records with color-coded status indicators
 - **Professional Report Export**: Generate and download comprehensive PDF reports
@@ -69,21 +63,6 @@ Your site will be available at: `https://YOUR_USERNAME.github.io/someoneelsespro
 3. **Compare Months**: Switch to "Comparison View" to see charts comparing all months
 4. **Export Report**: Click "Export Report" to generate a professional PDF report
 5. **Upload New File**: Click "Upload New File" to analyze a different spreadsheet
-
-## Expected Excel Format
-
-The application expects Excel files with:
-- Multiple sheets, one per month (e.g., "Jan", "FEB 2024", "MAR", etc.)
-- Each sheet containing patient records with columns for:
-  - Hospital Number
-  - Age
-  - Triage time (within 15 minutes)
-  - Think Sepsis completion
-  - Sepsis trigger status
-  - Sepsis tool completion
-  - Screening status
-  - Sepsis 6 completion
-  - Additional comments
 
 ## Privacy & Security
 
